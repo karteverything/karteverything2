@@ -6,7 +6,8 @@ import Link from 'next/link';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const toggleMenu = () => setIsOpen(false);
+  const toggleMenu = () => setIsOpen((prev) => !prev);
+  const closeMenu = () => setIsOpen(false);
 
   return (
     <header className="header">
@@ -24,17 +25,17 @@ export default function Navbar() {
 
       {/* mobile curtain nav */}
       <div 
-        className="curtain-nav" 
+        className={`curtain-nav ${isOpen ? "open" : ""}`} 
         style={{ height: isOpen ? "100%" : "0" }}
       >
-        <button className="closebtn" onClick={toggleMenu}>&times;</button>
+        <button className="closebtn" onClick={closeMenu}>&times;</button>
         <nav className="curtain-content">
-          <Link href="#home" onClick={toggleMenu}>Home</Link>
-          <Link href="#about" onClick={toggleMenu}>About</Link>
-          <Link href="#services" onClick={toggleMenu}>Services</Link>
-          <Link href="#portraiture" onClick={toggleMenu}>Portraiture</Link>
-          <Link href="#blog" onClick={toggleMenu}>Blog</Link>
-          <Link href="#contact" onClick={toggleMenu}>Contact</Link>
+          <Link href="#home" onClick={closeMenu}>Home</Link>
+          <Link href="#about" onClick={closeMenu}>About</Link>
+          <Link href="#services" onClick={closeMenu}>Services</Link>
+          <Link href="#portraiture" onClick={closeMenu}>Portraiture</Link>
+          <Link href="#blog" onClick={closeMenu}>Blog</Link>
+          <Link href="#contact" onClick={closeMenu}>Contact</Link>
         </nav>
       </div>
 
