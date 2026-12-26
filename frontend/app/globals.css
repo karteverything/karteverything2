@@ -93,6 +93,7 @@ nav a:hover {
 .menu-icons {
     display: none;
     gap: 1rem;
+    cursor: pointer;
 }
 
 .material-symbols-outlined {
