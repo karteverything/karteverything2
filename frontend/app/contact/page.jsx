@@ -153,7 +153,7 @@ export default function Contact() {
 
                     <p>
                         <FaMapMarkerAlt />
-                        <span>Nkomazi, Mpumalanga</span>
+                        <span>Mpumalanga</span>
                     </p>
 
                     <div className="social-icons">
